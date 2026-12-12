@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "Please cite this preprint."
+type: generic
+title: "Effective Scott sentences at level three and sharp bounds for Scott families"
+authors:
+  - family-names: Nie
+    given-names: Zirun
+version: "1.0"
+date-released: "2026-12-13"
+url: "https://ghoulrabbit.github.io/effective-scott-families/"
+repository-code: "https://github.com/GhoulRabbit/effective-scott-families"

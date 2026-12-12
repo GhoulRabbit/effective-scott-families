@@ -1,0 +1,6 @@
+finite hub graphs, labels recovered and diameter checked: 686
+trial histories: 637 cancellations: 174 candidate center profiles: 828522
+universal toy tests on the union of two continuations: 16384
+finite arrays checked against the all-zero-row condition: 4096
+two-point tables: 65536 valid: 31 unordered types: 16
+Passed finite checks. No machine verification of the infinitary arguments.

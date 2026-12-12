@@ -1,0 +1,401 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[hmargin=25mm,vmargin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,fontspec,unicode-math}
+\usepackage{microtype}
+\usepackage[hidelinks,unicode]{hyperref}
+\setmainfont{Times New Roman}
+\setmathfont{texgyretermes-math.otf}
+\setlength{\parskip}{6bp}
+\setlength{\parindent}{1.15em}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\AtBeginDocument{\fontsize{12bp}{19bp}\selectfont}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\pr}{\preccurlyeq}
+\newcommand{\Nat}{\omega}
+\newcommand{\K}{\mathcal K}
+\newcommand{\A}{\mathcal A}
+\newcommand{\B}{\mathcal B}
+\newcommand{\G}{\mathcal G}
+\newcommand{\Pii}{\Pi^1_1}
+\newcommand{\Sig}{\Sigma}
+\newcommand{\pair}[1]{\langle #1\rangle}
+\newcommand{\ol}[1]{\overline{#1}}
+\newcommand{\tp}{\operatorname{tp}}
+\newcommand{\Orb}{\operatorname{Orb}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\cP}{\Pi^{\mathrm c}}
+\newcommand{\cS}{\Sigma^{\mathrm c}}
+\newcommand{\dom}{\operatorname{dom}}
+\newcommand{\WF}{\mathrm{WF}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\set}[1]{\{#1\}}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\cp}{\mathrm c}
+\newcommand{\htree}{\omega^{<\omega}}
+\hypersetup{pdftitle={Effective Scott sentences at level three and sharp bounds for Scott families},pdfauthor={Zirun Nie}}
+\begin{document}
+\begin{center}
+{\fontsize{19bp}{23bp}\selectfont\bfseries Effective Scott sentences at level three and sharp bounds for Scott families\par}
+\vspace{5pt}{\large Zirun Nie\par}Qiuzhen College, Tsinghua University\par
+13 December 2026 \quad Version 1.0
+\end{center}
+\noindent\textbf{Abstract.}
+
+A computable structure with a $\Pi_2$ Scott sentence always has a computable $\Pi_4$ one. We prove that deciding whether the intervening computable $\Pi_3$ bound suffices is $\Pii$-complete, even on connected simple graphs of diameter four with existentially isolated tuple orbits. For an ill-founded input tree our construction defeats every computable $\Sigma_4$ candidate. A single additional center carrying all the labels currently available below a split tests witnesses for every possible path. If the test fails, merging the labels makes the test itself realizable in the original graph.
+
+We also give optimal bounds for Scott families at every positive computable ordinal $\alpha$. Put $\kappa=\alpha+1$ for successors and $\kappa=\alpha$ for limits. A computable structure with a computable $\Pi_{\alpha+1}$ Scott sentence admits a computably enumerable family of computable $\Pi_\kappa$ orbit formulas and a $\Pi^0_\kappa$ family of computable $\Sigma_\alpha$ orbit formulas. Neither polarity can be reversed at the stated level. The graphs in the index reduction can all have a $\Pi^0_2$-complete orbit relation. These results answer Questions 1.6 and 5.4 of Alvir, Csima and Harrison-Trainor.
+
+\section{Two costs of describing a structure}
+
+Suppose that in a computable graph every vertex can be recognized up to automorphism by a finite configuration around it, and the same is true of every finite tuple. Given one of these configurations, it is easy to ask for an occurrence. Deciding which configurations really recognize an orbit can be much harder. There are two ways to pay for that information. One can describe the entire graph by a single infinitary sentence, or one can specify a collection of definitions of single orbits. We determine sharp complexity bounds in both settings.
+
+A Scott sentence for a countable structure describes it up to isomorphism among countable structures. We use $L_{\omega_1\omega}$ in a computable language. A superscript $\mathrm c$ indicates computable infinitary syntax. We reserve a superscript $0$ for the effective hierarchy on natural numbers. The pointclass $\Pii$ consists of the lightface coanalytic sets, defined by one universal set quantifier over an arithmetical predicate. All families of formulas below are parameter-free unless explicitly stated otherwise. A Scott family covers all finite tuples and each member defines just one orbit in its arity. Our families contain only realized formulas.
+
+Alvir, Csima and Harrison-Trainor \cite{ACH} showed that the index set for a $\cP_2$ Scott sentence is $\Pii$-complete, a result obtained independently by Knight, Lange and McCoy \cite{KLM}. They also gave a computable structure with a $\Pi_2$ Scott sentence and no $\cS_4$ Scott sentence. The effective back-and-forth bound recalled in \cite[Section 1]{ACH} gives a $\cP_4$ Scott sentence whenever a computable structure has a $\Pi_2$ one. The gap between these results leaves an index problem at the intermediate level.
+
+\begin{theorem}\label{th:middle}
+The set of indices of computable simple graphs having both a $\Pi_2$ Scott sentence and a $\cP_3$ Scott sentence is $\Pii$-complete under computable many-one reductions. The reduction produces connected graphs of diameter four in which every tuple orbit is defined by a finitary existential formula.
+
+More precisely, from a computable tree $T\subseteq\htree$ one obtains a computable graph $G_T$ with these geometric and orbit properties, and a $\cP_3$ sentence $\Phi_T$ true in it, uniformly in $T$. If $T$ is well-founded, $\Phi_T$ is a Scott sentence. If $T$ has a path, $G_T$ has no $\cS_4$ Scott sentence. In the latter case a nonisomorphic model of any true $\cS_4$ sentence can be presented computably in any given path, with a nonuniform choice of a finite witness.
+\end{theorem}
+
+This gives an affirmative answer to \cite[Question 1.6]{ACH}. It also separates two quantifiers that arise in the problem. For one direction the sentence must eliminate \emph{every} extra vertex along a path. For the other direction we are given only one true sentence and must preserve it on an extension. The extension can be chosen after seeing the path. The computable graph has to be built before seeing it.
+
+The constructions in \cite[Sections 3 and 4]{ACH} already use cancellation of tentative distinctions for the single-structure lower bound and paths for the $\cP_2$ index problem. At level three, witnesses have to survive universal tests. A false witness can be destroyed by labels on a branch far beyond the point at which it was chosen. The key to combining the two constructions is a single test graph for an entire subtree. It is allowed to contain combinations of labels which no path could ever have. Repeated cancellations make even those combinations safe to test.
+
+The other question concerns uniformity within a structure. By Alvir, Knight and McCoy \cite[Theorem 2.6]{AKM}, if a structure has a $\cP_{\alpha+1}$ Scott sentence, where $\alpha\ge1$, each of its tuple orbits has a $\cS_\alpha$ definition. The complexity of selecting such definitions is a separate issue. Define
+\[
+ \kappa(\alpha)=
+ \begin{cases}
+   \alpha+1 &\text{if $\alpha$ is a successor},\\
+   \alpha   &\text{if $\alpha$ is a nonzero limit}.
+ \end{cases}
+\]
+\newpage
+\begin{theorem}\label{th:cost}
+Let $\alpha>0$ be computable and $\kappa=\kappa(\alpha)$. Every computable structure with a $\cP_{\alpha+1}$ Scott sentence has
+\begin{enumerate}
+ \item a computably enumerable Scott family of $\cP_\kappa$ formulas, uniformly indexed by the tuples themselves, and
+ \item a $\Pi^0_\kappa$ Scott family of $\cS_\alpha$ formulas.
+\end{enumerate}
+At each $\alpha$ there is a single computable structure in a computable relational language with a $\cP_{\alpha+1}$ Scott sentence such that its orbit relation on elements is $\Pi^0_\kappa$-complete. It has no computably enumerable Scott family of $\cS_\kappa$ formulas and no $\Sigma^0_\kappa$ Scott family of $\cS_\alpha$ formulas. These failures persist if finitely many parameters are allowed.
+\end{theorem}
+
+This answers \cite[Question 5.4]{ACH}. The formula bound of their Proposition 5.2 is optimal at successors and decreases at limits. The $\Sigma^0_{\alpha+2}$ selection bound in their Proposition 5.3 can be lowered at every level. One can test a formula directly on \emph{pairs} of tuples, without projecting away a distinguished tuple. At a limit, a true isolating disjunction can also be replaced by one true disjunct below the limit. The lower bounds distinguish the two cases using pairs of elements that can be interchanged precisely when every test in a sequence succeeds.
+
+The questions considered here differ from the general gap between arbitrary and effective Scott complexity, treated for finite levels by Harrison-Trainor \cite{HT} and for infinite levels by Andrews, Gonzalez and Zhu \cite{AGZ}. In particular, sharp worst-case gaps do not decide the complexity of recognizing the structures admitting an intermediate description.
+
+\subsection{Conventions on syntax}
+
+Rank zero consists of finitary quantifier-free formulas. A $\Sigma_\xi$ formula for $\xi>0$ is a countable disjunction of existentially quantified $\Pi_\delta$ formulas, $\delta<\xi$. Use the dual convention for $\Pi_\xi$. Tuples of variables may be empty. For computable syntax use effective lists with the usual rank-bounded indices, fixing ordinal notations throughout \cite{AK}. Lists can be padded with truth or falsity as appropriate. At a fixed level one can enumerate all indices by reading c.e. lists of lower-level instructions and ignoring malformed finite instructions. In particular there is no totality test on a proposed enumeration. We give more details on the transfinite convention in Section~\ref{sec:cost}.
+
+A uniformly $\Sigma^0_\xi$ condition on numerical indices may be used as a $\cS_\xi$ sentence independent of the structure, and likewise for $\Pi$. Replace computable tests by truth constants and numerical quantifiers by effective disjunctions and conjunctions. We work on nonempty structures and allow the empty conjunction and disjunction. Conversely, truth of a $\cS_\xi$ formula on a given tuple of a fixed computable structure is uniformly $\Sigma^0_\xi$ in the tuple and the rank-bounded formula index.
+
+\section{Graphs with sets of labels}\label{sec:graphs}
+
+Here is the graph coding used for Theorem~\ref{th:middle}. The graph is simple and undirected. There is one hub, adjacent to all centers and to nothing else. A center has a nonempty set of natural-number labels. For each label $i$ on a center there are infinitely many disjoint chordless cycles of length $i+4$ at that center. Join every vertex of each such cycle to its center. These are all the edges. We always have infinitely many centers. The labels will include a sort label chosen from a designated computable set.
+
+A countable list of centers with uniformly c.e. sets of labels, the centers themselves enumerated without repetition, gives a computable copy. Use names for the hub, centers and cycle vertices, the last recording the center, label, copy number and position. Valid names form a c.e. set and adjacency of valid names is decided from the names. An injective effective enumeration gives a presentation on $\Nat$. We use the raw names in the construction. Later labels add vertices and leave the induced graph on old names unchanged.
+
+\begin{lemma}\label{le:graph}
+The graph format, including the requirement of exactly one sort label per center, has a $\cP_2$ axiomatization. The hub, the centers, the cycle vertices and the presence of each label at a center are uniformly finitary existential on these graphs. If each distinct set of labels is isolated among the realized sets by one of its labels and occurs on infinitely many centers, every tuple orbit is finitary existential and the graph has a $\Pi_2$ Scott sentence.
+\end{lemma}
+
+\begin{proof}
+Call a vertex large if it has at least four neighbors. The hub is the vertex having two distinct large neighbors. A center has just one large neighbor, the hub, and a cycle vertex has just one, its center. The centers are large vertices adjacent to the hub. A cycle vertex is a neighbor of a center distinct from the hub, where we witness the hub together with the center. These tests are existential. A label test uses a witnessed cycle of the specified length among the cycle vertices of the center. No longer cycle supplies such a witness.
+
+For the axioms, require the three indicated predicates to be disjoint and exhaustive, with a unique hub and infinitely many centers. Require the hub to be joined precisely to the centers, no edges between distinct centers, and each cycle vertex to have a unique center. Require adjacent cycle vertices to have the same center, each to have exactly two cycle neighbors, and each to belong to some finite simple cycle of cycle vertices of length at least four. This forces the indicated chordless components. Require every center to have a sort label and forbid two different sort labels. For each label and each positive integer $k$, require its occurrence at a center to imply $k$ disjoint witnessing cycles there. These clauses are $\cP_2$ since positive tests are existential or effective disjunctions of existential formulas, implications between them are universally closed, and forbidden finite patterns can be excluded universally. In particular, an assertion involving an existential type test in the antecedent can be written by universally quantifying its witnesses.
+
+For a tuple, include its incident centers, the hub and all the cycles it meets. Write down their finite diagram and require an isolating label at each center. This defines the tuple orbit. Indeed the chosen centers can be matched and the finite cycle matches extended by permutations of the unused copies. A $\Pi_2$ sentence can name the isolating labels by a possibly noneffective list. Require that every center have one of them, each imply precisely the associated set of labels, and each occur on infinitely many centers. This determines the graph.
+\end{proof}
+
+The graph has diameter four, witnessed by cycle vertices at different centers. In the construction we introduce a whole infinite class of identical centers at a time. Labels are always added simultaneously throughout a class. Each class has a permanent numerical name, and the $j$th center of that class has its own name. A finite stage with finitely many classes and finitely many labels per class thus has a decidable set of raw names despite its infinite multiplicities.
+
+\section{One test for all paths}\label{sec:construction}
+
+Let $T$ be a computable tree on $\Nat$ containing the empty string. We use the usual $\Pii$-complete well-foundedness problem for such trees \cite[Chapter IV]{Mon}. For instance the normal form of an analytic set gives a uniformly computable tree with a path precisely on that set, by recording the function witnesses and the finite computations verifying the initial tests. The empty string can always be included.
+
+\subsection{Requirements and the tree of trials}
+
+List all $\cP_3$ formulas with indicated free variables, paired with all tuples of ordinary raw names of the right lengths. There is one sort for each such pair $e$. Write its instance as
+\begin{equation}\label{eq:require}
+ \theta_e(\bar p)=
+ \bigwedge_i\ \forall\bar x_i\
+ \bigvee_j\ \exists\bar y_{ij}\ 
+       \psi_{ij}(\bar p,\bar x_i,\bar y_{ij}),
+       \qquad \psi_{ij}\in\cP_1 .
+\end{equation}
+The indices of the matrices and the arities are uniform in $e,i,j$. We suppress $e$ in the subscripts on the right. Names in $\bar p$ may turn out to be invalid. These instances cause no difficulty. Importantly, the variables in \eqref{eq:require} range over the entire graph, including every other sort.
+
+In sort $e$ we start a root occurrence of $\varnothing\in T$ with one class of centers bearing the sort label. We distinguish a node of $T$ from its \emph{occurrences} in the construction. A new occurrence $u$ of $\sigma\in T$ has a fresh entrance label $d_u$ (the sort label at a root). Its pool consists at birth of a new class of centers. The common set of labels at birth, including $d_u$, is the initial stem of $u$. A nonroot occurrence is created as part of a trial of its parent. Each occurrence carries out the following operations.
+
+\begin{enumerate}
+ \item When idle, the pool has a common finite stem $L$. Start a trial at a stage $t$, recording $L$ and the tests specified below. Put a fresh terminal label on the entire old pool. These classes now form the terminal part of the trial.
+ \item For each $a$ with $\sigma^\frown a\in T$, create, while the trial lasts, a child occurrence with one new class labeled by $L$ and a fresh entrance label. The child gets no terminal label of the parent. A trial lasting forever creates every such child. The pool of $u$ includes its terminal part and all classes added under the trial, recursively.
+ \item If the trial fails its test, cancel it. Collect the union of the labels of all classes in the current pool of $u$. Put this union on \emph{every} class in the pool. Retire all descendant occurrences in this trial, keeping their classes and vertices. The union is the new common stem of $u$. It is now idle again.
+\end{enumerate}
+
+Labels for new events are globally fresh and disjoint from the sort labels. Occurrences retired by an ancestor never act again. They are different from occurrences still present whose own trials have been canceled. A trial is \emph{permanent} if it is never canceled, either directly or through retirement by an ancestor. Every active occurrence has exactly the centers with its entrance label in its pool. This follows by induction, up to retirement. In particular, after a permanent split its immediate pieces remain disjoint.
+
+For a concrete schedule, use consecutive new numbers for occurrences and classes. At stage $s$ introduce the next sort, then visit the finite list of occurrences present at the start of the visits, with ancestors first. Skip retired ones. At an idle occurrence launch a trial. At a running trial create still missing allowed children with $a\le s$, then apply its test, canceling if necessary. New children begin their own visits next stage. Each visit deals with finitely many classes. A trial at a leaf is allowed and has only a terminal part. This schedule uses no oracle beyond the tree.
+
+\subsection{The test graph}
+
+Fix a trial of $u$ in sort $e$, at depth $h=|\sigma|$. We use one auxiliary center $c$, joined to the hub in the usual way. Reserve special names, disjoint from the ordinary ones, for $c$ and all its possible cycle vertices. Use the same numerical coding of these special names throughout. At launch form the induced graph on the current ordinary names, augmented by $c$ with precisely the old stem $L$ and its cycles. Call this the launch graph. It is taken before putting on the terminal label.
+
+If all names in $\bar p$ are present, record the tests given by
+\[
+ i\le h,\qquad
+ \bar x_i\ \text{from names of code at most $h$ in the launch graph}.
+\]
+If a parameter is missing take the empty list. For each test record \emph{all} candidate witnesses from the launch graph satisfying
+\[
+ j\le t,\qquad \text{each entry of $\bar y_{ij}$ has code at most $t$}.
+\]
+The bounds on the tests and the bounds on candidates have different purposes. At a fixed occurrence the set of possible tests is finite even over infinitely many launches. At successive launches the witness budget tends to infinity.
+
+At a later visit, at stage $s$, use the current ordinary graph and give $c$ the union of the labels anywhere in the current pool of $u$, with the corresponding cycles. Call this the test graph. All launch names are still present and all previous test graphs of this trial embed as induced subgraphs by the identity on names. In fact descendant cancellations preserve the union, while new actions may enlarge it.
+
+Cross out a candidate as soon as a failure of its $\psi_{ij}$ is found in the test graph. Search the first $s$ universal clauses with all witness names of code at most $s$, or equivalently dovetail the effective list of clauses and finite tuples. A failure is witnessed by a quantifier-free fact and persists in induced extensions. Cancel the trial if some recorded test has all its candidates crossed out. This includes the case of an empty candidate list for an actual test. The resulting ordinary graph in the limit is $G_T$. The auxiliary centers never enter it.
+
+\begin{lemma}\label{le:permanent}
+Suppose $\bar p$ is valid and $G_T\models\theta_e(\bar p)$. Each occurrence of sort $e$ which is never retired has a permanent trial.
+\end{lemma}
+
+\begin{proof}
+Suppose a fixed occurrence $u$ is never retired and has infinitely many cancellations. Let $L_\infty$ be the increasing union of the stems at launch. Every label ever put in its pool lies in $L_\infty$, since a later cancellation collects it. Every ordinary center ever in that pool has exactly $L_\infty$ in the limit. There are infinitely many such centers.
+
+Adjoin to $G_T$ one center $c$ with labels $L_\infty$. The resulting graph $D$ is isomorphic to $G_T$ by an isomorphism fixing $\bar p$. Indeed, reserve the finitely many centers and cycles involved in $\bar p$, and absorb $c$ by a shift of unused centers of that type. Hence $D\models\theta_e(\bar p)$. Every launch graph and every test graph for $u$ embeds in $D$ as an induced subgraph by the identity on names. The launch graphs exhaust $D$.
+
+There are only finitely many tests with indices and names bounded by $h$. For each one valid in $D$, choose a witness $j,\bar y_{ij}$ in $D$. At all sufficiently late launches every one of these witnesses is present and within budget. Since $\psi_{ij}$ is universal, this witness survives every subsequent test of that trial. Thus no such late trial can be canceled, a contradiction.
+\end{proof}
+
+The use of a whole infinite class at launch avoids any collision between the new center and a previously chosen parameter. The argument also explains why we may give $c$ the union of labels from incompatible branches. If such a test causes repeated failure, the graph itself acquires infinitely many centers realizing the limiting union.
+
+\begin{lemma}\label{le:path}
+Under the hypotheses of Lemma~\ref{le:permanent}, for any path $f$ through $T$ there is an extension $B$ of $G_T$ with $B\models\theta_e(\bar p)$ and $B\not\cong G_T$. A presentation of $B$ is computable in $f$ uniformly given $e$ and the tree.
+\end{lemma}
+
+\begin{proof}
+Following permanent trials from the root, let $u_h$ be the resulting occurrence of $f\upharpoonright h$. It exists at every depth by induction and Lemma~\ref{le:permanent}. The stems $L_h$ at their permanent launches are nested. Add one center $c$ to $G_T$ with set of labels $\bigcup_h L_h$. This gives $B$. A center of $G_T$ has a finite birth stage. At every permanent split through which it passes into a child, that child was born by its birth stage. Thus it can traverse only finitely many permanent splits. The new center has every entrance label on the infinite route. No center of $G_T$ has its set of labels.
+
+Fix $i$ and a tuple $\bar x_i$ in $B$. For all sufficiently large $h$ this is a recorded test of the permanent trial of $u_h$. Indeed its indices and codes eventually lie below $h$, the ordinary names and parameters have appeared, and the finitely many labels used at $c$ are in $L_h$. At least one of the finitely many candidates of this trial is never crossed out. Its names belong to $B$, since they come from the launch graph. The union of the test graphs contains $B$ as an induced subgraph on the indicated names, since every later entrance on the route is created within this trial's pool. Any failure of the candidate in $B$ would therefore appear in a test graph and eventually be detected. This proves \eqref{eq:require} in $B$.
+
+For the computability assertion we need not recognize permanence. At each finite stage follow $f$ through the current trials as far as the requested children exist. Enumerate the current stem of the last occurrence reached, using the pre-split stem if a trial there is active. On a cancellation the new stem contains all labels previously followed within that pool. On a descent the stem extends the old one. These approximations therefore increase. Each permanent stem is eventually included. Conversely, if a finite descent leaves the permanent trials, the first temporary trial involved will be canceled and its entire contribution enters the next stem there. Thus the union is exactly $\bigcup_h L_h$. The presentation procedure of Section~\ref{sec:graphs} works relative to $f$.
+\end{proof}
+
+If $T$ is ill-founded and a $\cS_4$ sentence is true, fix one true disjunct and a witnessing tuple of ordinary names. Its remaining $\cP_3$ formula with that tuple occurs as some $\theta_e(\bar p)$. Lemma~\ref{le:path} gives a nonisomorphic model of the same sentence. This proves the lower bound even for the full disjunctive class at level four.
+
+\section{A sentence for all the finite routes}\label{sec:middleproof}
+
+Consider any sort, including ones where the instance \eqref{eq:require} fails. Each never-retired occurrence has either a permanent trial or infinitely many canceled trials. In the latter case the entire pool has the union of the stems as its final label set and is isolated by its entrance label. In the former case the terminal part has its launch stem and its terminal label, which isolates that part. The other centers in the pool are distributed among the permanent children. The finite birth stage argument in Lemma~\ref{le:path} shows that every ordinary center ends in one of these two ways. Both kinds occur with infinite multiplicity whenever they occur at all. By Lemma~\ref{le:graph} the tuple orbits are existential and $G_T$ has a $\Pi_2$ Scott sentence, for every $T$.
+
+We now give $\Phi_T$. Include the graph axioms and require infinitely many centers of every sort. Index the remaining requirements by the construction history. In clauses about $u$, a center \emph{at} $u$ means one bearing $d_u$. The stem union of $u$ is the union over its idle and launch stems, starting at birth.
+
+\begin{enumerate}
+ \item If $u$ is never retired and has no permanent trial, require every center at $u$ to have exactly the stem union of $u$.
+ \item For each trial of $u$ that is permanent require every center at $u$ to have every label of the launch stem, and exactly one of the terminal label and the entrance labels of its immediate children. Conversely, every one of these new labels implies $d_u$. Require infinitely many centers with each new label.
+ \item Under the same permanence condition, a center with the terminal label must have exactly the launch stem and this terminal label.
+\end{enumerate}
+
+Here are the effective details. Occurrences, trials and child births are enumerated by the construction. A fixed trial, once launched, is permanent by a $\Pi^0_1$ condition. Nonretirement is also $\Pi^0_1$, and absence of a permanent trial is $\Pi^0_2$. A specified c.e. set of labels is matched exactly by a center via a $\cP_2$ formula that equates, for each label, the existential occurrence test with the corresponding $\cS_1$ truth constant. Universal closure with an entrance label in the antecedent preserves this bound. The conclusion of the first clause is therefore $\cP_2$, and a $\Pi^0_2$ trigger raises the implication at most to $\cP_3$. The conclusions in the remaining clauses are $\cP_2$ by the same positive tests as in Lemma~\ref{le:graph}, using the enumeration of immediate children even if it is infinite. These clauses also fit the stated bound. All instructions are effective and uniform.
+
+The graph $G_T$ satisfies the sentence. In any countable model, start from the sort of a center and follow the requirements. The center either ends with exactly one of the two prescribed kinds of label sets, or determines an infinite chain of permanent children and hence a path through $T$. Every finite terminal type of $G_T$ is present with infinite multiplicity. For an occurrence without a permanent trial, existence here follows from the root requirement or the incoming child requirement. Thus if $T$ is well-founded the countable model is isomorphic to $G_T$. Unused or canceled labels cannot create new types on a finite route, because the final clause for that route specifies the entire set of labels.
+
+\begin{corollary}\label{co:pseudo}
+There exists a computable connected simple graph of diameter four with a $\Pi_2$ Scott sentence and no $\cS_4$ Scott sentence, but with a $\cP_3$ sentence which characterizes it among all hyperarithmetic structures.
+\end{corollary}
+
+\begin{proof}
+Use a computable ill-founded tree with no hyperarithmetic path, as in the construction on page 95 of \cite{Mon}. In a hyperarithmetic model of $\Phi_T$, an infinite route would yield a hyperarithmetic path. Given the center, one can find its sort and search for the successive permanent trials using the halting set to check permanence. Its child labels are found by positive searches in the diagram. These procedures terminate along any infinite route. Thus only the prescribed finite routes occur, and Lemma~\ref{le:path} supplies the negative assertion.
+\end{proof}
+
+Compare \cite[Corollary 5.5]{ACH} at the lower level. Here the same single sentence $\Phi_T$ works on the hyperarithmetic presentations even though one whole extra disjunctive level fails on unrestricted countable models.
+
+\subsection{The upper complexity of the index problem}
+
+We include the membership argument to avoid quantifying over arbitrary putative Scott sentences. For a tuple $\bar a$ write $p(\bar a)$ for its finitary existential type. Consider the arithmetical requirement that for every $\bar a$ there be a finitary existential $\chi\in p(\bar a)$ satisfying
+\[
+        \chi(\bar b)\ \Longrightarrow\ p(\bar b)=p(\bar a)
+                 \quad\text{for all $\bar b$ in the structure.}
+\]
+Equality of these types then gives a back-and-forth system. For any extension of one tuple use the isolating formula of the extension, with its new entry existentially quantified, to obtain a matching extension on the other side. Thus the property is equivalent to isolation of the orbits. It characterizes the existence of a $\Pi_2$ Scott sentence by the orbit theorem \cite[Theorem 2.1]{AKM}. In that implication one may take a true finitary disjunct of a $\Sigma_1$ orbit definition.
+
+When the property holds, isomorphism of a countable input structure to the given one is arithmetical in the diagrams. Require equality of the empty types and, for all pairs of tuples of equal existential type across the structures, extension of the match in both directions. These conditions suffice by back-and-forth. They are necessary because equal types on the given structure are orbits. Consequently a proposed $\cP_3$ sentence is a Scott sentence exactly when it holds in the given structure and every countable model passes this arithmetical test. One may code finite models as well. The test on sentence indices is $\Pii$ and this class is closed under existential number quantification, by coding a sequence of counterexamples in the complement. Totality of the presentation and the simple graph axioms are arithmetical. This proves membership and completes Theorem~\ref{th:middle}.
+
+\section{The upper bounds for families}\label{sec:cost}
+
+We now turn from recognizing a description to defining orbits inside one structure. Write $E_{\A}(\bar a,\bar b)$ for membership in the same automorphism orbit. We give a little detail on effectivity at limit levels, since a full level in the answer depends on it.
+
+Use rank-bounded syntax as in \cite{AK} or \cite[Chapter III]{Mon}. Below a fixed ordinal notation one may use the predecessor notations generated by the successor steps and the fundamental sequences at limits. At a nonzero limit there is a computable increasing cofinal sequence of positive successor ranks below it. A disjunction at that limit is specified by lower-rank instructions, with the rank bound for each instruction supplied. A uniform list may equivalently be put under the successive cofinal bounds by padding and delaying instructions until the bound is large enough. Comparisons needed here are along the predecessor diagram of the given notation, where strict precedence can be enumerated. One does not need to recognize arbitrary ordinal notations.
+
+We use the effective union hierarchy for subsets of $\Nat$. Rank zero tests are computable. Positive $\Sigma^0_\xi$ tests are effective unions of $\Pi^0_\delta$ tests for $\delta<\xi$, and dually for $\Pi^0_\xi$. One can use bounded computations at the bottom of universal lists. At positive ranks one can, for example, take a universal list of enumerations of lower complementary tests, using the bound to filter admissible instructions and padding unused positions by falsity. This gives uniform universal predicates, and hence many-one complete sets, at every positive computable rank. The diagonal argument separates the two polarities. The same recursion verifies the truth conventions of Section 1. In particular a computable infinitary test on a fixed computable tuple can be turned into a formula with no free variables whose truth in every nonempty structure is the outcome of the test. This conversion unfolds numerical choices of tuples as effective lists and evaluates the quantifier-free diagrams in the fixed structure.
+
+For a successor $\alpha$ let $\mathcal D$ be the full effective list of $\cS_\alpha$ formulas of the required arity. For a limit $\alpha$ let it list $\cS_\delta$ formulas of positive successor ranks $\delta<\alpha$ along a cofinal sequence, with the rank attached. Use ordinary padded indices so that these lower-rank codes can also be read as $\cS_\alpha$ codes, with a decidable tag and recoverable original index. For example a program printing the promoted instructions can carry the old index as unused syntactic data. We work with indices, without identifying logically equivalent formulas.
+
+In both cases every tuple has an orbit definition on the list. This follows from \cite[Theorem 2.6]{AKM}. At a limit take a true disjunct of the definition. If it is an existential quantification of a $\cP_\delta$ formula, its rank is at most $\delta+1<\alpha$. This disjunct still isolates the orbit since it is invariant and implies the original formula.
+
+For $\psi$ on the list let $b_{\psi,\bar a}$ be the structure-independent sentence recording $\A\models\psi(\bar a)$. Put
+\begin{equation}\label{eq:type}
+ \chi_{\bar a}(\bar x)=
+  \bigwedge_{\psi\in\mathcal D}
+       \bigl(\psi(\bar x)\ \longleftrightarrow\ b_{\psi,\bar a}\bigr).
+\end{equation}
+This formula defines the orbit of $\bar a$ in $\A$. An equivalence of two $\cS_\delta$ formulas is $\cP_{\delta+1}$, by writing it as two implications. At a successor the conjunction thus stays in $\cP_{\alpha+1}$. At a limit the bounds on the conjuncts remain below $\alpha$, so the result is $\cP_\alpha$. Enumeration over all tuples proves the first upper bound and also shows $E_{\A}\in\Pi^0_\kappa$.
+
+To prove the second bound, keep a formula $\psi$ on the list if it is realized and there is no triple $\bar a,\bar b,\theta$ witnessing
+\begin{equation}\label{eq:reject}
+ \A\models\psi(\bar a)\land\psi(\bar b)
+                \land\theta(\bar a)\land\neg\theta(\bar b),
+                \qquad\theta\in\mathcal D .
+\end{equation}
+This retains precisely the realized formulas on the list that isolate orbits. For a successor, rejection by a triple is $\Sigma^0_{\alpha+1}$, by the finite Boolean combination at level $\alpha$ followed by number quantification. Nonrealization is $\Pi^0_\alpha$. At a limit, each formula in a fixed triple comes with a rank bound strictly below $\alpha$. The Boolean test can be placed at a successor of the largest such rank, still below $\alpha$. The union over triples is $\Sigma^0_\alpha$ and nonrealization for the tagged input also lies in $\Sigma^0_\alpha$. This gives the asserted $\Pi^0_\kappa$ set of indices.
+
+\section{Coding a complete predicate by a pair of points}\label{sec:lower}
+
+To force both lower bounds it suffices to realize the upper bound on $E_{\A}$. In a parameter-free Scott family, two tuples have the same orbit precisely when they satisfy a common member. With either of the proposed $\Sigma$ improvements in Theorem~\ref{th:cost}, finding a common member would be a $\Sigma^0_\kappa$ condition. We construct a structure in which testing two distinguished points in each component already costs $\Pi^0_\kappa$.
+
+\subsection{Two possible rooted types}
+
+We use rooted trees with a parent relation and computably many unary predicates indicating roles. We explain the implementation of the language below. A test on a rooted tree will be written as a formula with the root free. Every quantifier used to inspect descendants is restricted to the indicated children, so these tests also work in a larger forest.
+
+\begin{lemma}\label{le:bit}
+For each positive computable successor ordinal $\gamma$ there are two rooted types $M_\gamma^0,M_\gamma^1$ with the following properties.
+\begin{enumerate}
+ \item Their union as a class of countable rooted structures is axiomatized by a $\cP_{\gamma+1}$ condition. A $\cS_\gamma$ test $U_\gamma$ at the root holds exactly on $M_\gamma^1$.
+ \item From a uniform $\Sigma^0_\gamma$ predicate $R(e)$ one can construct a uniformly computable list of rooted trees of type $M_\gamma^{[R(e)]}$. Here $[\,\cdot\,]$ denotes truth value. A uniform enumeration of the nodes with decidable diagrams on valid names is enough, including for finite trees.
+\end{enumerate}
+The procedures are uniform down the fixed ordinal notation.
+\end{lemma}
+
+\begin{proof}
+For $\gamma=1$ the root has infinitely many leaf children if the predicate holds, and none otherwise. The test asks for one child. Axiomatize that any child is a leaf and the existence of one implies the existence of arbitrarily many. Enumerate the children when the c.e. test succeeds.
+
+Now let $\gamma=\beta+1$ with $\beta\ge1$. If $\beta$ is a successor use the constant sequence $\delta_j=\beta$. If it is a limit use an increasing sequence of positive successor ranks $\delta_j$ cofinal in $\beta$. Write
+\begin{equation}\label{eq:arith}
+          R(e)\ \longleftrightarrow\
+                     \exists n\ \forall j\ \neg S(e,n,j),
+          \qquad S(\cdot,\cdot,j)\in\Sigma^0_{\delta_j}
+\end{equation}
+uniformly. Indeed a disjunct at rank $\beta+1$ is a $\Pi^0_\beta$ test after promotion. Its complement can be spread over the cofinal bounds as above, or put at the constant bound. At a limit, use a computable schedule assigning each enumerated lower-rank test to a later available slot of sufficient rank, with vacant slots false. Replacing $S(e,n,j)$ by the disjunction of the first $j+1$ tests preserves the bounds and makes the bits nondecreasing in $j$.
+
+Each child of the root is a row. A row has exactly one child at each coordinate $j$, a root of type $M_{\delta_j}^0$ or $M_{\delta_j}^1$ with that coordinate indicated. Its sequence of bits is required to be nondecreasing. The possible row types are therefore
+\[
+        0^m1^\infty\quad(m\in\Nat),\qquad 0^\infty .
+\]
+Give the root infinitely many rows of each finite-switch type, in either version of the tree. In version one, and only there, give it infinitely many all-zero rows. This defines the two types. The test $U_\gamma$ asks for an all-zero row. On a row the $j$th positive bit test is $\cS_{\delta_j}$, since we can existentially select the indicated coordinate and apply its test. Thus all-zero is $\cP_\beta$ and $U_\gamma$ is $\cS_\gamma$.
+
+For the axioms, impose the recursive conditions at the coordinates, which cost at most $\cP_\gamma$ after universal closure. Forbid a decrease by the implications between consecutive positive tests. A finite-switch type is defined by a finite Boolean combination of the tests through its first one, hence in $\cS_\gamma$ as well as $\cP_\gamma$. Require $k$ distinct rows of each such type for every positive $k$. Finally require that the existence of one all-zero row imply the existence of $k$ distinct ones, for every $k$. This is a list of implications between $\cS_\gamma$ tests, so the whole condition is $\cP_{\gamma+1}$. It leaves exactly the two asserted rooted types.
+
+For the presentation, first provide the mandatory finite-switch rows. Then for each $n$ provide infinitely many copies of a row whose $j$th bit is $S(e,n,j)$, using the lower-rank presentation procedure at that coordinate. A failing witness adds copies of a type already present. A successful witness adds the all-zero type. This proves the assertion without a decision procedure for the successful witnesses.
+
+For precision about the tree format, each role records a finite address in the recursive specification. The next step of an address indicates a row, a coordinate number, or a leaf as appropriate. It never records the truth value, a witness number, a switch position or a copy number. Such numbers can occur in presentation names, invisible in the language. Valid addresses in the fixed scheme can be listed effectively by finite descent, using the indicated rank and coordinate at each step. Use one unary predicate per address. Require a partition by the roles, a unique root, a unique parent of the preceding role for each nonroot, and only the specified child roles. Require the declared unique coordinate children at each row. These are $\cP_2$ rules and every node has a finite route to the root. There are no additional relations.
+
+All syntactic instructions are produced by the same recursion on the notation. To enumerate a presentation, interleave the instructions for the child trees, prefixing their internal names by the parent and copy identifiers. At rank one, evidence for a positive predicate can simply release the previously withheld leaves. The enumerations and the formulas can be implemented by one recursive procedure on finite addresses, producing indices for the next calls without waiting for any child enumeration to finish. Ranks decrease at every recursive call to a bit tree. The induction proves the stated types and complexity bounds. Adjacency and role membership on enumerated names use only the finite addresses and parent identifiers.
+\end{proof}
+
+The all-zero row is useful just above a limit. For a limit $\beta$ a complete $\Sigma^0_\beta$ test would present a difficulty in a two-type construction. A true $\cS_\beta$ separator of two fixed types has a single true disjunct separating them at a lower rank. Uniform computable copies of those two types could then encode only a lower-rank test. Each coordinate has its own successor bound. All ways in which a witness can fail are absorbed by the stock of finite-switch rows.
+
+\subsection{Complementary labels}
+
+Fix a $\Pi^0_\kappa$-complete set $P$. Use a uniform representation
+\begin{equation}\label{eq:master}
+ e\in P\ \longleftrightarrow\ \forall i\ R_i(e),
+       \qquad R_i\in\Sigma^0_{\gamma_i}.
+\end{equation}
+If $\alpha$ is a successor take $\gamma_i=\alpha$. If $\alpha$ is a limit take positive successor ranks cofinal below $\alpha$. The normal form follows by the same padding of lower-rank instructions as in \eqref{eq:arith}, now for a conjunction. The predicates in \eqref{eq:master} need not be monotone.
+
+In component $(e,s)$, for every $e,s\in\Nat$, put two points $p_0,p_1$ of the same root role. For each point, each $i$ and each $b\in\{0,1\}$, attach a unique tree of the indicated coordinate role $(i,b)$ and rank $\gamma_i$. At $p_a$ the bit for this tree is
+\begin{equation}\label{eq:pair}
+                        [\,b=a\ \lor\ R_i(e)\,].
+\end{equation}
+Use distinct top roles for each $(e,s)$ but identical roles on the two sides of any one component. Neither side is named by its subscript. All role addresses below a point are prefixed by the component and coordinate, never by $a$. The component index $s$ gives repetitions for the parameter argument. The language of Lemma~\ref{le:bit} with these prefixes is a computable relational language. Its presentation procedure yields a computable structure $\A$ and a computable choice of the two points in each component: use their ordinary presentation names and search the enumeration. The full structure is infinite.
+
+At each $i$ for which $R_i(e)$ holds, both points have the same two positive bits. If it fails the two bit pairs are $(1,0)$ and $(0,1)$. The rooted types of Lemma~\ref{le:bit} therefore give
+\begin{equation}\label{eq:switch}
+               E_{\A}(p_0,p_1)\quad\longleftrightarrow\quad e\in P .
+\end{equation}
+In the positive case there is an automorphism interchanging the points and acting identically outside that component.
+
+We check the Scott sentence bound carefully. The two possible orientations in \eqref{eq:pair} need to be consistent across infinitely many coordinates. A separate existential choice of an orientation for each point followed by a countable test would risk an extra alternation. Instead impose the following local requirements, in addition to the role and tree axioms.
+\begin{enumerate}
+ \item Each component has exactly two top points. Each has the specified unique trees, and every element lies at one of the prescribed finite addresses below a point or is a point itself.
+ \item For each $i$, when the truth constant for $R_i(e)$ holds, require both bits to be positive at both points. Otherwise require opposite single positive bits at the two points.
+ \item For every $i,j$, if both truth constants fail then the position of the single positive bit at a given point agrees at $i$ and $j$.
+\end{enumerate}
+The first requirements on numbers and addresses are $\cP_2$. For the rest, positive bits at points are $\cS_{\gamma_i}$ tests, including the existential choice of the unique attached root. Each displayed numerical condition is of the same corresponding level. The rules on a given pair of points are universally closed finite Boolean combinations of these tests. At successors they are $\cP_{\alpha+1}$, and at limits the ranks of individual combinations stay below $\alpha$. Taking the conjunction, including the recursive tree axioms, costs at most $\cP_{\alpha+1}$ in all cases.
+
+If all tests on a component succeed, both points have identical prescribed trees. Otherwise any one failed test determines a matching with the two presentation points, and the third clause propagates it to all failed tests. Matching the rooted trees finishes the isomorphism. This proves the Scott sentence assertion. In particular, by the already proved upper bound, \eqref{eq:switch} witnesses completeness at the claimed level.
+
+\subsection{Obstruction to both improvements}
+
+Suppose a family of either prohibited kind were given, allowing a fixed finite parameter tuple. Choose a single $s$ unused by its parameters, for all $e$. The existence of a common member satisfied by the two points of $(e,s)$ is a $\Sigma^0_\kappa$ condition. Indeed, in the first case the index search is c.e. and both truth tests are $\Sigma^0_\kappa$. In the second, membership of a candidate index is $\Sigma^0_\kappa$ and the truth tests are $\Sigma^0_\alpha$. These bounds are preserved by finite intersection and existential number quantification.
+
+When $e\in P$, the component swap fixes the parameters, so a formula covering one point covers both. When $e\notin P$, no common formula of a Scott family can cover them. This argument also works if the definition of a family with parameters requires only that realizations be in the same unparameterized orbit. We have obtained a $\Sigma^0_\kappa$ definition of $P$, a contradiction. This completes Theorem~\ref{th:cost}.
+
+\subsection{Holding the orbit complexity fixed in the index problem}
+
+The two phenomena can occur on the very same graphs. At $\alpha=1$ no recursive trees of bits are needed. We spell out this case since it gives a useful control on what is responsible for the index-set hardness.
+
+\begin{corollary}\label{co:together}
+In Theorem~\ref{th:middle} the graphs may all be required to have $\Pi^0_2$-complete orbit relation on single vertices, on both sides of the reduction. They then all exhibit the two Scott family obstructions of Theorem~\ref{th:cost} at $\alpha=1$.
+\end{corollary}
+
+\begin{proof}
+Add a computable list of background sorts $(e,s)$ disjoint from the trial sorts. Use the usual enumeration of c.e. sets $W_e$, and take $R_i(e)$ to say that $W_e$ has at least $i+1$ members. The conjunction expresses infinitude, a $\Pi^0_2$-complete condition. For the hardness, for any uniformly c.e. sequence of tests enumerate a new number whenever the length of the verified initial segment increases, using stage-bounded lengths.
+
+Give each background sort two infinite classes of centers. In class $a$ include the label $(i,b)$ precisely according to \eqref{eq:pair}, now using cycles at the center. Use fresh codes reserved to this sort. If $W_e$ is infinite there is one set of labels in the sort. Otherwise every coordinate beyond the last successful test supplies an isolating label for each class. The graph axioms for the sort cost $\cP_2$. Forbid foreign labels, require both labels on each center at a successful test and exactly one at a failed test, and require the choices at failed tests to agree at each fixed center. Require infinitely many centers with each label $(i,b)$. All conditional assertions on centers are universally closed finite Boolean combinations of existential tests and $\cS_1$ truth constants. Thus they have the asserted complexity. They determine the sort up to isomorphism.
+
+Introduce these centers and their labels by dovetailing alongside the trials, with finite stage bounds on the background sorts and coordinates. The test graphs include all currently available background names. Lemma~\ref{le:permanent} still absorbs the new center within its own trial sort while fixing the parameters. Lemma~\ref{le:path} still exhausts the ordinary names along the permanent launches. The sentence $\Phi_T$ is augmented by the background axioms, applying its trial clauses only to trial sorts. Hence the index reduction is unchanged.
+
+The orbit relation on vertices is $\Pi^0_2$ by equality of finitary existential types. It is complete by selecting one center of each background class at $(e,s)$ and using the infinitude test. The unused-$s$ argument above applies, with the hub fixed. Thus the degree of the orbit relation can stay at its maximum while the answer to the intermediate sentence problem still codes well-foundedness.
+\end{proof}
+
+\section*{Acknowledgment}
+Astra, the OpenAI Codex assistant, selected the questions, developed the two constructions and proofs, checked the references and finite examples, and wrote the manuscript. In the first argument the decisive change was to test all continuations at once, including combinations that occur on no path. In the second it was to compare the two points directly before selecting any orbit definition. The accompanying program checks finite models of several steps of the proofs. This version has no Lean formalization.
+
+\clearpage
+\begin{thebibliography}{9}
+\bibitem{ACH}
+R. Alvir, B. Csima and M. Harrison-Trainor.
+On the computability of optimal Scott sentences.
+\emph{Journal of Symbolic Logic}, online first.
+\href{https://doi.org/10.1017/jsl.2025.10143}{doi:10.1017/jsl.2025.10143}.
+\href{https://arxiv.org/abs/2504.09626v2}{arXiv:2504.09626v2}.
+\bibitem{AKM}
+R. Alvir, J. F. Knight and C. McCoy.
+Complexity of Scott sentences.
+\emph{Fundamenta Mathematicae} \textbf{251} (2020), 109--129.
+\href{https://doi.org/10.4064/fm865-6-2020}{doi:10.4064/fm865-6-2020}.
+Theorem numbers refer to \href{https://arxiv.org/abs/1807.02715}{arXiv:1807.02715}.
+\bibitem{AGZ}
+U. Andrews, D. Gonzalez and H. Zhu.
+Infinite belligerent jump inversion and computable Scott analysis.
+\href{https://arxiv.org/abs/2607.10935}{arXiv:2607.10935}, 2026.
+\bibitem{AK}
+C. J. Ash and J. Knight.
+\emph{Computable Structures and the Hyperarithmetical Hierarchy}.
+Studies in Logic and the Foundations of Mathematics, vol. 144.
+North-Holland, Amsterdam, 2000.
+\bibitem{HT}
+M. Harrison-Trainor.
+Unfriendly jump inversions.
+\href{https://arxiv.org/abs/2505.23613v4}{arXiv:2505.23613v4}, 2026.
+\bibitem{KLM}
+J. F. Knight, K. Lange and C. McCoy.
+Computable $\Pi_2$ Scott sentences.
+\emph{Journal of Symbolic Logic}, online first.
+\href{https://doi.org/10.1017/jsl.2026.10186}{doi:10.1017/jsl.2026.10186}.
+\bibitem{Mon}
+A. Montalbán.
+\emph{Computable Structure Theory: Beyond the Arithmetic}.
+\href{https://math.berkeley.edu/~antonio/CSTpart2.pdf}{Revised manuscript}, 22 April 2025.
+\end{thebibliography}
+\end{document}
