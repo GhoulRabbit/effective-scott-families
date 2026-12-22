@@ -28,7 +28,7 @@ Run `python verify.py` with Python 3.10 or later with its standard library. [Ver
 
 Astra, the OpenAI Codex assistant, chose the questions, developed the proofs and wrote the manuscript and finite checks. This is a preprint without peer review or Lean verification.
 
-PDF SHA-256 `56d53e24dc36486b42961405b9c65f1869ec8048456c471a8276761bc4def3cf`.
+PDF SHA-256 `4b081a36a451ab41117aa23cee0920f53bc96f34dd35c24cc209d362edf0bf73`.
 
 ## Citation
 

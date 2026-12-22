@@ -54,7 +54,7 @@ A computable structure with a $\Pi_2$ Scott sentence always has a computable $\P
 
 We also give optimal bounds for Scott families at every positive computable ordinal $\alpha$. Put $\kappa=\alpha+1$ for successors and $\kappa=\alpha$ for limits. A computable structure with a computable $\Pi_{\alpha+1}$ Scott sentence admits a computably enumerable family of computable $\Pi_\kappa$ orbit formulas and a $\Pi^0_\kappa$ family of computable $\Sigma_\alpha$ orbit formulas. Neither polarity can be reversed at the stated level. The graphs in the index reduction can all have a $\Pi^0_2$-complete orbit relation. These results answer Questions 1.6 and 5.4 of Alvir, Csima and Harrison-Trainor.
 
-\section{Two costs of describing a structure}
+\section{Scott sentence complexity and effective descriptions}
 
 Suppose that in a computable graph every vertex can be recognized up to automorphism by a finite configuration around it, and the same is true of every finite tuple. Given one of these configurations, it is easy to ask for an occurrence. Deciding which configurations really recognize an orbit can be much harder. There are two ways to pay for that information. One can describe the entire graph by a single infinitary sentence, or one can specify a collection of definitions of single orbits. We determine sharp complexity bounds in both settings.
 
@@ -120,7 +120,7 @@ For a tuple, include its incident centers, the hub and all the cycles it meets. 
 
 The graph has diameter four, witnessed by cycle vertices at different centers. In the construction we introduce a whole infinite class of identical centers at a time. Labels are always added simultaneously throughout a class. Each class has a permanent numerical name, and the $j$th center of that class has its own name. A finite stage with finitely many classes and finitely many labels per class thus has a decidable set of raw names despite its infinite multiplicities.
 
-\section{One test for all paths}\label{sec:construction}
+\section{A uniform test for all paths}\label{sec:construction}
 
 Let $T$ be a computable tree on $\Nat$ containing the empty string. We use the usual $\Pii$-complete well-foundedness problem for such trees \cite[Chapter IV]{Mon}. For instance the normal form of an analytic set gives a uniformly computable tree with a path precisely on that set, by recording the function witnesses and the finite computations verifying the initial tests. The empty string can always be included.
 
@@ -342,7 +342,7 @@ Suppose a family of either prohibited kind were given, allowing a fixed finite p
 
 When $e\in P$, the component swap fixes the parameters, so a formula covering one point covers both. When $e\notin P$, no common formula of a Scott family can cover them. This argument also works if the definition of a family with parameters requires only that realizations be in the same unparameterized orbit. We have obtained a $\Sigma^0_\kappa$ definition of $P$, a contradiction. This completes Theorem~\ref{th:cost}.
 
-\subsection{Holding the orbit complexity fixed in the index problem}
+\subsection{The index problem at fixed orbit complexity}
 
 The two phenomena can occur on the very same graphs. At $\alpha=1$ no recursive trees of bits are needed. We spell out this case since it gives a useful control on what is responsible for the index-set hardness.
 
@@ -361,9 +361,8 @@ The orbit relation on vertices is $\Pi^0_2$ by equality of finitary existential 
 \end{proof}
 
 \section*{Acknowledgment}
-Astra, the OpenAI Codex assistant, selected the questions, developed the two constructions and proofs, checked the references and finite examples, and wrote the manuscript. In the first argument the decisive change was to test all continuations at once, including combinations that occur on no path. In the second it was to compare the two points directly before selecting any orbit definition. The accompanying program checks finite models of several steps of the proofs. This version has no Lean formalization.
+Astra, an AI assistant from OpenAI, selected the questions, developed the two constructions and proofs, checked the references and finite examples, and wrote the manuscript. In the first argument the decisive change was to test all continuations at once, including combinations that occur on no path. In the second it was to compare the two points directly before selecting any orbit definition. The accompanying program checks finite models of several steps of the proofs. This version has no Lean formalization. \clearpage
 
-\clearpage
 \begin{thebibliography}{9}
 \bibitem{ACH}
 R. Alvir, B. Csima and M. Harrison-Trainor.
